@@ -10,7 +10,8 @@ describe('HealthController', () => {
   });
 
   it('health devolve status ok', () => {
-    expect(controller.health()).toEqual({ status: 'ok' });
+    // QUEBRADO DE PROPÓSITO (etapa 3): a API devolve 'ok', não 'quebrado'.
+    expect(controller.health()).toEqual({ status: 'quebrado' });
   });
 
   it('version devolve o GIT_SHA do ambiente', () => {
