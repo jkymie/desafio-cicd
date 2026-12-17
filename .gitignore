@@ -1,0 +1,20 @@
+# dependências
+node_modules/
+
+# build e relatórios
+dist/
+coverage/
+
+# variáveis de ambiente locais (nunca commitar segredos)
+.env
+.env.*
+
+# logs e sistema
+*.log
+.DS_Store
+Thumbs.db
+
+# editores
+.idea/
+.vscode/*
+!.vscode/extensions.json
