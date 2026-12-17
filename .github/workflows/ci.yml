@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  # Todo pull request para a main é verificado antes do merge.
+  pull_request:
+    branches: [main]
+  # Também roda depois do merge: o deploy (etapa 6) só dispara
+  # quando o CI da main termina verde.
+  push:
+    branches: [main]
+
+# Permissão mínima: este workflow só precisa ler o código.
+permissions:
+  contents: read
+
+# Se chegar um commit novo no mesmo PR, cancela a execução antiga.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Lint, build e testes
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v7
+
+      - name: Instalar Node.js 22 com cache do npm
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Formatação
+        run: npx prettier --check .
+
+      - name: Build
+        run: npm run build
+
+      - name: Testes unitários com cobertura (mínimo 80%)
+        run: npm run test:cov
+
+      - name: Testes e2e
+        run: npm run test:e2e

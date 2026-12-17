@@ -1,5 +1,7 @@
 # desafio-cicd — API de Lembretes
 
+[![CI](https://github.com/jkymie/desafio-cicd/actions/workflows/ci.yml/badge.svg)](https://github.com/jkymie/desafio-cicd/actions/workflows/ci.yml)
+
 API pequena em NestJS usada para praticar um pipeline de CI/CD completo: todo pull request é testado e todo merge na `main` vira deploy automático.
 
 Os dados ficam em memória (não há banco): reiniciar a aplicação apaga os lembretes.
